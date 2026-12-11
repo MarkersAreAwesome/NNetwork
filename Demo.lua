@@ -10,10 +10,6 @@ Network = NNetwork.new({2, 12, 1}, "TanH")
 
 local dataset = {}
 
-local samplesPerClass = 50
-local turns = 2
-local noise = 0.12
-
 local function generatePoint()
 	local x = math.random() * 2 - 1
 	local y = math.random() * 2 - 1
