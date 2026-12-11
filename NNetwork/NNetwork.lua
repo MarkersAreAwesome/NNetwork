@@ -35,7 +35,7 @@ export type TrainingOptions = {
 	Epochs: number,
 	LearningRate: number,
 	BatchSize: number,
-	
+	StopFactor: number
 }
 
 export type Matrix = {number}
