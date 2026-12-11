@@ -175,6 +175,7 @@ end
 script.Parent:BindToMessageParallel("Train", function(w: {{number}}, b: {{number}}, l: {number}, a: string, d: {{[string]: {number}}}, o: {[string]: number}, e: BindableEvent)
 	local f = curves[a].Activation
 	local dv = curves[a].Derivative
+	local n = o.StopFactor or 1
 	local loss = 0
 	local lastLoss = 1
 	local bestLoss = 1
@@ -204,7 +205,7 @@ script.Parent:BindToMessageParallel("Train", function(w: {{number}}, b: {{number
 				end
 			end
 		end
-		if i % 1000 == 0 then
+		if i * n % 1000 == 0 then
 			print("Average loss: " .. tostring(loss/(1000*#d)))
 			local a = fwdp(d[math.random(1, #d)].X, l, w, b, f)
 			print(a)
@@ -220,7 +221,7 @@ script.Parent:BindToMessageParallel("Train", function(w: {{number}}, b: {{number
 				table.insert(r2, bB)
 			end
 		end
-		if i % 50 == 0 then
+		if i * n % 50 == 0 then
 			task.wait()
 		end
 	end
